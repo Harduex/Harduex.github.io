@@ -1,0 +1,4 @@
+interface:
+  display_name: "Export Portfolio"
+  short_description: "Back up a rendered portfolio as consistent Markdown"
+  default_prompt: "Use $export-portfolio to save a hydrated portfolio snapshot with the fixed Markdown structure."
