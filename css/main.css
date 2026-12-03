@@ -164,6 +164,20 @@ html {
   border-color: rgba(255, 255, 255, 0.3);
 }
 
+/* Wide screens: one row per group, label on the left */
+@media (min-width: 992px) {
+  .skill-group {
+    display: flex;
+    align-items: baseline;
+    margin-bottom: 0;
+  }
+
+  .skill-group h3 {
+    flex: 0 0 17.5rem;
+    margin-bottom: 0;
+  }
+}
+
 .text-small {
   font-size: 0.85rem;
 }
