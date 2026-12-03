@@ -38,6 +38,19 @@
   border-color: var(--bs-teal);
 }
 
+/* Seniority level tag after the company name. No left margin: the space before it already
+   separates it, and a margin would indent the tag when a phone wraps it onto its own line. */
+.seniority {
+  display: inline-block;
+  padding: 0 0.55rem;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50rem;
+  vertical-align: middle;
+}
+
 /* Global styles */
 html,
 body {
