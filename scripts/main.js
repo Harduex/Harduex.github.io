@@ -30,9 +30,7 @@ window.addEventListener("load", function () {
     dateTextElements.forEach(dateTextElement => {
       const dateText = dateTextElement.textContent;
       const [startDateText, endDateText] = dateText.split(" - ").map(text => text.trim());
-      const startDate = new Date(startDateText);
-      const endDate = endDateText === "Present" ? new Date() : new Date(endDateText);
-      const workPeriod = calculateDuration(startDate, endDate);
+      const workPeriod = endDateText ? calculateDuration(startDateText, endDateText) : "";
 
       const periodElement = document.createElement("span");
       periodElement.classList.add("work-period");
@@ -41,11 +39,26 @@ window.addEventListener("load", function () {
     });
   };
 
-  const calculateDuration = (startDate, endDate) => {
-    const diff = Math.abs(endDate - startDate);
-    const days = Math.ceil(diff / (1000 * 60 * 60 * 24));
-    const years = Math.floor(days / 365);
-    const months = Math.floor((days % 365) / 30) + 1;
+  // A bare year ("2020") has no month, and new Date("2020") is UTC midnight,
+  // which is still the previous year west of UTC, so read the year as a number.
+  const BARE_YEAR = /^\d{4}$/;
+
+  const countBareYearMonths = (startYearText, endYearText) => {
+    const endYear = endYearText === "Present" ? new Date().getFullYear() : Number(endYearText);
+    return (endYear - Number(startYearText)) * 12;
+  };
+
+  // Count the start and the end month both, as LinkedIn does: Jan - Jun is 6 months.
+  const countCalendarMonths = (startDate, endDate) =>
+    (endDate.getFullYear() - startDate.getFullYear()) * 12 + endDate.getMonth() - startDate.getMonth() + 1;
+
+  const calculateDuration = (startDateText, endDateText) => {
+    const endDate = endDateText === "Present" ? new Date() : new Date(endDateText);
+    const totalMonths = BARE_YEAR.test(startDateText)
+      ? countBareYearMonths(startDateText, endDateText)
+      : countCalendarMonths(new Date(startDateText), endDate);
+    const years = Math.floor(totalMonths / 12);
+    const months = totalMonths % 12;
 
     let duration = "";
     if (years > 0) {
