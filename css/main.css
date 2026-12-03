@@ -132,6 +132,14 @@ html {
   vertical-align: 0.3em;
 }
 
+/* Dark grey text on the cyan buttons: white text there fails the 4.5:1 contrast minimum */
+.btn-info,
+.btn-info:hover,
+.btn-info:focus,
+.btn-info:active {
+  color: #2b2b2b;
+}
+
 .cover > img {
   -o-object-fit: cover;
   object-fit: cover;
