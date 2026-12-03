@@ -114,6 +114,11 @@ html {
   white-space: normal;
 }
 
+/* Lift the smaller total so it centers on the heading's capitals instead of sitting on their baseline */
+#experience h2 .text-muted {
+  vertical-align: 0.3em;
+}
+
 .cover > img {
   -o-object-fit: cover;
   object-fit: cover;

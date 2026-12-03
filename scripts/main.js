@@ -71,6 +71,17 @@ window.addEventListener("load", function () {
 
   const countMonths = range => range.last - range.first + 1;
 
+  // Jobs can overlap (one ends in the month the next one starts), so count each calendar month once.
+  const countDistinctMonths = ranges =>
+    new Set(ranges.flatMap(range => Array.from({ length: countMonths(range) }, (_, offset) => range.first + offset))).size;
+
+  const calculateTotalExperience = (today) => {
+    const ranges = Array.from(document.querySelectorAll("#experience .time-period"))
+      .map(dateTextElement => parseMonthRange(dateTextElement.textContent, today))
+      .filter(Boolean);
+    document.getElementById("total-experience").textContent = formatDuration(countDistinctMonths(ranges));
+  };
+
   const formatDuration = totalMonths => {
     const years = Math.floor(totalMonths / 12);
     const months = totalMonths % 12;
@@ -85,5 +96,8 @@ window.addEventListener("load", function () {
     return duration;
   };
 
-  calculateWorkPeriod(new Date());
+  const today = new Date();
+  // Read the dates before calculateWorkPeriod appends a duration to each of them.
+  calculateTotalExperience(today);
+  calculateWorkPeriod(today);
 });
